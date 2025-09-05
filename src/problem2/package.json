@@ -1,0 +1,38 @@
+{
+  "name": "currency-swap-form",
+  "version": "1.0.0",
+  "description": "Modern currency swap interface with real-time pricing",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "currency",
+    "swap",
+    "defi",
+    "trading",
+    "frontend",
+    "javascript"
+  ],
+  "author": "99Tech Candidate",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/99techteam/code-challenge"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

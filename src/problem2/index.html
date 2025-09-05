@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Modern currency swap interface with real-time pricing and intuitive design"
+    />
+    <meta
+      name="keywords"
+      content="currency swap, defi, trading, crypto, exchange"
+    />
+    <meta name="author" content="99Tech Candidate" />
+    <meta name="theme-color" content="#3b82f6" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Currency Swap - Switcheo Exchange" />
+    <meta
+      property="og:description"
+      content="Trade tokens instantly with real-time pricing"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://via.placeholder.com/1200x630/3b82f6/ffffff?text=Currency+Swap"
+    />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Currency Swap - Switcheo Exchange" />
+    <meta
+      name="twitter:description"
+      content="Trade tokens instantly with real-time pricing"
+    />
+
+    <title>Currency Swap - Switcheo Exchange</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💱</text></svg>"
+    />
+
+    <!-- Stylesheets -->
+    <link href="style.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Preload critical resources -->
+    <link
+      rel="preload"
+      href="https://interview.switcheo.com/prices.json"
+      as="fetch"
+      crossorigin
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-exchange-alt"></i>
+          <span>Switcheo Swap</span>
+        </div>
+        <div class="network-indicator">
+          <div class="network-dot"></div>
+          <span>Mainnet</span>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="swap-container">
+          <div class="swap-header">
+            <h1>Swap Tokens</h1>
+            <p>Trade tokens in an instant</p>
+          </div>
+
+          <form class="swap-form" id="swapForm">
+            <!-- From Token Section -->
+            <div class="token-section">
+              <div class="section-header">
+                <label>From</label>
+                <div class="balance" id="fromBalance">Balance: --</div>
+              </div>
+
+              <div class="token-input-container">
+                <div class="token-selector" id="fromTokenSelector">
+                  <div class="token-info">
+                    <div class="token-icon-placeholder" id="fromTokenIcon">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="token-details">
+                      <span class="token-symbol" id="fromTokenSymbol"
+                        >Select Token</span
+                      >
+                      <span class="token-name" id="fromTokenName"></span>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div class="amount-input-wrapper">
+                  <input
+                    type="number"
+                    class="amount-input"
+                    id="fromAmount"
+                    placeholder="0.0"
+                    step="any"
+                    min="0"
+                  />
+                  <button type="button" class="max-button" id="maxButton">
+                    MAX
+                  </button>
+                </div>
+              </div>
+
+              <div class="usd-value" id="fromUsdValue">$0.00</div>
+            </div>
+
+            <!-- Swap Arrow -->
+            <div class="swap-arrow-container">
+              <button type="button" class="swap-arrow" id="swapArrow">
+                <i class="fas fa-arrow-down"></i>
+              </button>
+            </div>
+
+            <!-- To Token Section -->
+            <div class="token-section">
+              <div class="section-header">
+                <label>To</label>
+                <div class="balance" id="toBalance">Balance: --</div>
+              </div>
+
+              <div class="token-input-container">
+                <div class="token-selector" id="toTokenSelector">
+                  <div class="token-info">
+                    <div class="token-icon-placeholder" id="toTokenIcon">
+                      <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="token-details">
+                      <span class="token-symbol" id="toTokenSymbol"
+                        >Select Token</span
+                      >
+                      <span class="token-name" id="toTokenName"></span>
+                    </div>
+                  </div>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+
+                <div class="amount-input-wrapper">
+                  <input
+                    type="number"
+                    class="amount-input"
+                    id="toAmount"
+                    placeholder="0.0"
+                    readonly
+                  />
+                </div>
+              </div>
+
+              <div class="usd-value" id="toUsdValue">$0.00</div>
+            </div>
+
+            <!-- Exchange Rate Info -->
+            <div class="exchange-info" id="exchangeInfo" style="display: none">
+              <div class="rate-info">
+                <span class="rate-label">Exchange Rate:</span>
+                <span class="rate-value" id="exchangeRate">--</span>
+              </div>
+              <div class="price-impact">
+                <span class="impact-label">Price Impact:</span>
+                <span class="impact-value" id="priceImpact">< 0.01%</span>
+              </div>
+            </div>
+
+            <!-- Error Message -->
+            <div class="error-message" id="errorMessage" style="display: none">
+              <i class="fas fa-exclamation-triangle"></i>
+              <span id="errorText"></span>
+            </div>
+
+            <!-- Swap Button -->
+            <button type="submit" class="swap-button" id="swapButton" disabled>
+              <span class="button-text">Select tokens to swap</span>
+              <div class="loading-spinner" style="display: none">
+                <i class="fas fa-spinner fa-spin"></i>
+              </div>
+            </button>
+          </form>
+
+          <!-- Transaction Details -->
+          <div
+            class="transaction-details"
+            id="transactionDetails"
+            style="display: none"
+          >
+            <div class="details-header">
+              <h3>Transaction Details</h3>
+              <button class="close-details" id="closeDetails">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="details-content">
+              <div class="detail-row">
+                <span>Minimum Received:</span>
+                <span id="minimumReceived">--</span>
+              </div>
+              <div class="detail-row">
+                <span>Network Fee:</span>
+                <span id="networkFee">~$0.50</span>
+              </div>
+              <div class="detail-row">
+                <span>Route:</span>
+                <span id="swapRoute">Direct</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Token Selection Modal -->
+      <div class="modal-overlay" id="tokenModal" style="display: none">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>Select a Token</h3>
+            <button class="close-modal" id="closeModal">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              class="search-input"
+              id="tokenSearch"
+              placeholder="Search by name or symbol"
+            />
+          </div>
+
+          <div class="popular-tokens">
+            <h4>Popular Tokens</h4>
+            <div class="popular-list" id="popularTokens">
+              <!-- Popular tokens will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="token-list" id="tokenList">
+            <!-- Token list will be populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Modal -->
+      <div class="modal-overlay" id="successModal" style="display: none">
+        <div class="modal-content success-modal">
+          <div class="success-icon">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3>Swap Successful!</h3>
+          <p>Your transaction has been submitted to the network.</p>
+          <div class="transaction-hash">
+            <span>Transaction Hash:</span>
+            <code id="txHash">0x1234...5678</code>
+          </div>
+          <button class="close-success" id="closeSuccess">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
